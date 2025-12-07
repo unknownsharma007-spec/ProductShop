@@ -1,0 +1,152 @@
+<div class="product-card" [class.editing]="isEditing">
+  <div class="card-image-container">
+    <div class="image-wrapper">
+      <img
+        *ngIf="product.thumbnail"
+        [src]="product.thumbnail"
+        [alt]="product.title"
+        class="product-image"
+        loading="lazy"
+        (error)="onImageError()"
+      />
+      <div *ngIf="!product.thumbnail || imageLoadError" class="image-placeholder">
+        <span class="placeholder-icon">📦</span>
+        <p>No image available</p>
+      </div>
+    </div>
+    <div class="image-overlay">
+      <div *ngIf="product.discountPercentage > 0" class="discount-badge">
+        -{{ product.discountPercentage | number: '1.0-0' }}%
+      </div>
+    </div>
+  </div>
+
+  <!-- Category moved under image for clearer hierarchy -->
+  <div class="category-row">
+    <div class="category-badge">{{ product.category }}</div>
+  </div>
+
+  <div class="card-header">
+    <div class="product-rating" [ngClass]="getRatingClass()">
+      ⭐ {{ product.rating }}
+    </div>
+    <div class="stock-badge" [class.low-stock]="product.stock < 5">
+      {{ product.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+    </div>
+  </div>
+
+  <div class="card-content">
+    <!-- Display Mode -->
+    <div *ngIf="!isEditing" class="display-mode">
+      <h3 class="product-title">{{ product.title }}</h3>
+
+      <div class="product-meta">
+        <div class="stock-info">
+          <span class="label">Stock:</span>
+          <span class="value" [class.low-stock]="product.stock < 5">{{ product.stock }} units</span>
+        </div>
+      </div>
+
+      <div class="pricing-section">
+        <div class="price-display">
+          <span class="original-price" *ngIf="product.discountPercentage > 0">${{ displayPrice }}</span>
+          <span class="final-price">${{ discountedPrice }}</span>
+        </div>
+      </div>
+      <!-- Edit button shown on hover (moved to bottom) -->
+      <div class="card-footer">
+        <button class="btn-edit" (click)="onEditClick()" aria-label="Edit product">
+          Edit Details
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Mode (refined layout) -->
+    <div *ngIf="isEditing && editForm" class="edit-mode" [formGroup]="editForm">
+      <div class="section">
+        <div class="section-header">Basic Information</div>
+        <div class="section-sub">Visible to customers. Keep it concise.</div>
+
+        <div class="form-group">
+          <label class="form-label" for="title-{{ product.id }}">Product Title</label>
+          <input
+            [id]="'title-' + product.id"
+            type="text"
+            formControlName="title"
+            class="form-input"
+            placeholder="Enter product title"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="description-{{ product.id }}">Description</label>
+          <textarea
+            [id]="'description-' + product.id"
+            formControlName="description"
+            class="form-textarea"
+            placeholder="Enter product description"
+            rows="3"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="section">
+        <div class="section-header">Inventory & Pricing</div>
+
+        <div class="form-row">
+          <div class="form-group price-group">
+            <label class="form-label" for="price-{{ product.id }}">Price</label>
+            <input
+              [id]="'price-' + product.id"
+              type="number"
+              formControlName="price"
+              class="form-input"
+              placeholder="0.00"
+              step="0.01"
+              min="0"
+            />
+          </div>
+
+          <div class="form-group stock-group">
+            <label class="form-label" for="stock-{{ product.id }}">Stock</label>
+            <input
+              [id]="'stock-' + product.id"
+              type="number"
+              formControlName="stock"
+              class="form-input"
+              placeholder="0"
+              min="0"
+            />
+          </div>
+
+          <div class="form-group rating-group">
+            <label class="form-label" for="rating-{{ product.id }}">Rating (0-5)</label>
+            <div class="rating-input-wrapper">
+              <input
+                [id]="'rating-' + product.id"
+                type="number"
+                formControlName="rating"
+                class="form-input rating-input"
+                placeholder="4.5"
+                step="0.1"
+                min="0"
+                max="5"
+              />
+              <span class="rating-unit">⭐</span>
+            </div>
+            <div class="helper">Enter a value between 0 and 5 (e.g., 4.5)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edit-actions">
+        <button class="btn-save" (click)="onSaveClick()" [disabled]="editForm.invalid" aria-label="Save changes">
+          Save
+        </button>
+        <button class="btn-cancel ghost" (click)="onCancelClick()" aria-label="Cancel editing">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

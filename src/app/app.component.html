@@ -1,0 +1,65 @@
+<nav class="navbar">
+  <div class="navbar-content">
+    <div class="navbar-brand">
+      <h1>Products</h1>
+    </div>
+    <div class="navbar-search-wrapper">
+      <form [formGroup]="searchForm" class="global-search">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          formControlName="searchInput"
+          placeholder="Search products..."
+          class="search-input"
+          (input)="onSearchChange(searchForm.get('searchInput')?.value)"
+          aria-label="Search products"
+        />
+      </form>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <div class="error-container" *ngIf="errorMessage()">
+    <div class="error-message">
+      <span class="error-icon">⚠️</span>
+      {{ errorMessage() }}
+    </div>
+  </div>
+
+  <div
+    class="products-container"
+    infiniteScroll
+    [scrollWindow]="true"
+    (scrolled)="onLoadMore()"
+    [infiniteScrollDistance]="2"
+    [infiniteScrollThrottle]="500"
+  >
+  <div class="products-grid">
+    <app-product-card
+      *ngFor="let product of displayedProducts()"
+      [product]="product"
+      [isEditing]="isEditing(product.id)"
+      [editForm]="getEditForm(product.id)"
+      (editStart)="startEdit($event)"
+      (editCancel)="cancelEdit($event)"
+      (editSave)="saveEdit($event)"
+    ></app-product-card>
+  </div>
+
+  <div class="loading-spinner" *ngIf="isLoading()">
+    <div class="spinner"></div>
+    <p>Loading more products...</p>
+  </div>
+
+  <div class="end-message" *ngIf="!hasMoreProducts() && displayedProducts().length > 0 && !isLoading()">
+    <p>No more products to load</p>
+  </div>
+
+    <div class="empty-state" *ngIf="displayedProducts().length === 0 && !isLoading()">
+      <div class="empty-icon">📦</div>
+      <h2>No Products Found</h2>
+      <p>Try adjusting your search criteria</p>
+    </div>
+  </div>
+</main>

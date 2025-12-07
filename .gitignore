@@ -1,0 +1,54 @@
+# Node modules
+node_modules/
+
+# Angular build / output
+dist/
+/out-tsc/
+.angular/
+
+# Temporary
+tmp/
+temp/
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# Coverage
+coverage/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment files (if you use local env files)
+.env
+.env.*.local
+src/environments/environment.*.local.ts
+
+# Misc
+.sass-cache/
+.cache/
+*.tgz
+
+# Optional: OS-specific
+# Windows image file cache
+Thumbs.db
+# macOS
+.DS_Store
+
+# Lock files (usually committed, uncomment if you want to ignore)
+# package-lock.json
+# yarn.lock
